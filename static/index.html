@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Edmonton North China Cultural Society (ENCCS · 黄河联谊会) — a volunteer-run non-profit sharing Chinese culture through free community performances, cultural workshops, and inclusive relaxed performances in Edmonton." />
+    <link rel="icon" href="data:," />
+    <title>Edmonton North China Cultural Society — ENCCS · 黄河联谊会</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Noto+Serif+SC:wght@500;700&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --teal-950: #05211d;
+        --teal-900: #07302a;
+        --teal-850: #093931;
+        --teal-800: #0b4238;
+        --teal-700: #115446;
+        --teal-600: #1a6d5b;
+        --teal-400: #4d9c8a;
+        --teal-300: #8fc3b6;
+        --teal-200: #c3ddd5;
+        --teal-100: #e2efeb;
+        --gold: #c9a24d;
+        --gold-soft: #e3c98a;
+        --bg: #f3f7f5;
+        --bg-raised: #ffffff;
+        --ink: #14231f;
+        --ink-soft: #41554f;
+        --line: #d3e0da;
+        --on-teal: #eef6f2;
+        --on-teal-soft: #bcd8cf;
+        --placeholder-bg: rgba(201, 162, 77, 0.14);
+        --radius: 14px;
+        --font-body: "Public Sans", "Noto Sans SC", system-ui, -apple-system, "Segoe UI", sans-serif;
+        --font-display: "Marcellus", "Noto Serif SC", Georgia, serif;
+        --font-zh: "Noto Serif SC", "Songti SC", "SimSun", serif;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #06231f;
+          --bg-raised: #0a332c;
+          --ink: #eef6f2;
+          --ink-soft: #b7cdc5;
+          --line: #174a41;
+          --placeholder-bg: rgba(201, 162, 77, 0.18);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+      }
+      body {
+        margin: 0;
+        font-family: var(--font-body);
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.65;
+        font-size: 17px;
+        -webkit-font-smoothing: antialiased;
+      }
+      img { max-width: 100%; display: block; }
+      a { color: var(--teal-700); }
+      @media (prefers-color-scheme: dark) { a { color: var(--teal-300); } }
+
+      .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+      /* ---------- Header ---------- */
+      header.site {
+        position: sticky; top: 0; z-index: 50;
+        background: var(--teal-950);
+        border-bottom: 1px solid rgba(143, 195, 182, 0.18);
+      }
+      .nav {
+        display: flex; align-items: center; justify-content: space-between;
+        gap: 16px; min-height: 64px;
+      }
+      .brand { display: flex; align-items: baseline; gap: 12px; text-decoration: none; padding: 8px 0; }
+      .brand .abbr {
+        font-family: var(--font-display); font-size: 1.35rem; letter-spacing: 0.14em;
+        color: #fff;
+      }
+      .brand .zh { font-family: var(--font-zh); font-size: 1.05rem; color: var(--gold-soft); letter-spacing: 0.2em; }
+      .nav-links { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; }
+      .nav-links a {
+        display: inline-flex; align-items: center; min-height: 40px; padding: 6px 12px;
+        color: var(--on-teal); text-decoration: none; font-size: 0.95rem; font-weight: 500;
+        border-radius: 8px;
+      }
+      .nav-links a:hover { background: rgba(143, 195, 182, 0.14); }
+      .nav-toggle {
+        display: none; align-items: center; justify-content: center;
+        width: 44px; height: 44px; border: 1px solid rgba(143,195,182,.35);
+        background: transparent; border-radius: 10px; cursor: pointer; color: #fff;
+      }
+      @media (max-width: 760px) {
+        .nav-toggle { display: inline-flex; }
+        .nav-links {
+          display: none; position: absolute; left: 0; right: 0; top: 64px;
+          flex-direction: column; gap: 0; padding: 8px 16px 16px;
+          background: var(--teal-950); border-bottom: 1px solid rgba(143,195,182,.18);
+        }
+        .nav-links.open { display: flex; }
+        .nav-links a { min-height: 48px; width: 100%; }
+      }
+
+      /* ---------- Hero ---------- */
+      .hero {
+        background:
+          radial-gradient(1100px 480px at 85% -10%, rgba(26, 109, 91, 0.55), transparent 60%),
+          linear-gradient(180deg, var(--teal-950) 0%, var(--teal-900) 62%, var(--teal-850) 100%);
+        color: var(--on-teal);
+        overflow: hidden;
+      }
+      .hero-inner { padding: 72px 0 0; text-align: center; }
+      .hero .founded {
+        display: inline-block; font-size: 0.85rem; font-weight: 600;
+        letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold-soft);
+        border: 1px solid rgba(227, 201, 138, 0.4); border-radius: 999px;
+        padding: 7px 16px; margin-bottom: 28px;
+      }
+      .hero h1 {
+        font-family: var(--font-display); font-weight: 400;
+        font-size: clamp(2rem, 5.4vw, 3.4rem); line-height: 1.16;
+        margin: 0 auto 10px; max-width: 20ch; color: #fff;
+      }
+      .hero .zh-name {
+        font-family: var(--font-zh); font-weight: 700;
+        font-size: clamp(2.6rem, 8vw, 4.6rem); letter-spacing: 0.32em;
+        text-indent: 0.32em; margin: 14px 0 6px; color: #fff;
+      }
+      .hero .zh-sub { font-family: var(--font-zh); color: var(--on-teal-soft); font-size: 1.02rem; letter-spacing: 0.5em; text-indent: 0.5em; margin: 0 0 26px; }
+      .hero .lede { max-width: 62ch; margin: 0 auto; color: var(--on-teal-soft); font-size: 1.13rem; }
+      .hero .lede strong { color: #fff; font-weight: 600; }
+      .hero-cta { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin: 34px 0 8px; }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; min-height: 48px;
+        padding: 10px 24px; border-radius: 999px; font-weight: 600; font-size: 1rem;
+        text-decoration: none; border: 1px solid transparent; cursor: pointer;
+      }
+      .btn-gold { background: var(--gold); color: #231a04; }
+      .btn-gold:hover { background: var(--gold-soft); }
+      .btn-ghost { border-color: rgba(188, 216, 207, 0.55); color: var(--on-teal); background: transparent; }
+      .btn-ghost:hover { background: rgba(143, 195, 182, 0.14); }
+      .hero-facts {
+        display: flex; justify-content: center; gap: 10px 34px; flex-wrap: wrap;
+        margin: 30px auto 44px; padding: 0; list-style: none;
+        color: var(--on-teal-soft); font-size: 0.95rem;
+      }
+      .hero-facts li { display: flex; align-items: center; gap: 9px; }
+      .hero-facts .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); flex: none; }
+      .hero-art { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+      .hero-art figure { margin: 0; }
+      .hero-art img {
+        width: 100%; height: auto; border-radius: 18px 18px 0 0;
+        border: 1px solid rgba(143, 195, 182, 0.25); border-bottom: none;
+      }
+      .river-divider { display: block; width: 100%; height: 54px; margin-top: -1px; }
+      .river-divider path { fill: var(--bg); }
+
+      /* ---------- Sections ---------- */
+      section.block { padding: 76px 0; }
+      section.block.tight { padding-top: 30px; }
+      .sec-head { max-width: 720px; margin-bottom: 40px; }
+      .sec-head h2 {
+        font-family: var(--font-display); font-weight: 400;
+        font-size: clamp(1.7rem, 3.6vw, 2.35rem); line-height: 1.22;
+        margin: 0 0 12px; color: var(--ink);
+      }
+      .sec-head p { margin: 0; color: var(--ink-soft); font-size: 1.06rem; }
+      .river-rule { width: 120px; height: 10px; margin-bottom: 22px; color: var(--teal-600); }
+      @media (prefers-color-scheme: dark) { .river-rule { color: var(--teal-300); } }
+
+      .about-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 48px; align-items: center; }
+      .about-grid img { border-radius: var(--radius); width: 100%; height: auto; }
+      .about-grid p { margin: 0 0 16px; color: var(--ink-soft); }
+      .about-grid p strong { color: var(--ink); }
+      .fact-list { list-style: none; margin: 26px 0 0; padding: 22px 0 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr 1fr; gap: 14px 28px; }
+      .fact-list dt { font-size: 0.82rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--teal-600); margin-bottom: 2px; }
+      @media (prefers-color-scheme: dark) { .fact-list dt { color: var(--teal-300); } }
+      .fact-list dd { margin: 0; font-weight: 600; }
+      @media (max-width: 820px) { .about-grid { grid-template-columns: 1fr; gap: 30px; } }
+
+      /* What we do */
+      .do-list { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+      .do-item {
+        background: var(--bg-raised); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 30px 30px 26px;
+      }
+      .do-item .num {
+        font-family: var(--font-display); font-size: 0.95rem; color: var(--gold);
+        letter-spacing: 0.18em; display: block; margin-bottom: 12px;
+      }
+      .do-item h3 { margin: 0 0 10px; font-size: 1.28rem; font-weight: 700; line-height: 1.3; }
+      .do-item h3 .zh-inline { font-family: var(--font-zh); font-weight: 500; color: var(--teal-600); font-size: 1.05rem; margin-left: 8px; }
+      @media (prefers-color-scheme: dark) { .do-item h3 .zh-inline { color: var(--teal-300); } }
+      .do-item p { margin: 0; color: var(--ink-soft); }
+      @media (max-width: 760px) { .do-list { grid-template-columns: 1fr; } }
+
+      /* Many Voices */
+      .voices {
+        background: linear-gradient(180deg, var(--teal-900), var(--teal-950));
+        color: var(--on-teal);
+      }
+      .voices .sec-head h2 { color: #fff; }
+      .voices .sec-head p { color: var(--on-teal-soft); }
+      .voices .river-rule { color: var(--gold-soft); }
+      .voices-grid { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 48px; align-items: center; }
+      .voices-grid img { border-radius: var(--radius); border: 1px solid rgba(143, 195, 182, 0.25); width: 100%; height: auto; }
+      .voices-grid p { color: var(--on-teal-soft); margin: 0 0 16px; }
+      .voices-grid p strong { color: #fff; }
+      .partner-list { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 12px; }
+      .partner-list li {
+        display: flex; gap: 14px; align-items: baseline;
+        border-top: 1px solid rgba(143, 195, 182, 0.22); padding-top: 12px;
+      }
+      .partner-list .who { font-weight: 700; color: #fff; min-width: 168px; }
+      .partner-list .what { color: var(--on-teal-soft); }
+      .year-chip {
+        display: inline-block; font-family: var(--font-display); font-size: 1.05rem;
+        letter-spacing: 0.2em; color: var(--teal-950); background: var(--gold-soft);
+        border-radius: 8px; padding: 5px 14px; margin-bottom: 20px;
+      }
+      @media (max-width: 820px) { .voices-grid { grid-template-columns: 1fr; gap: 30px; } .partner-list .who { min-width: 0; } .partner-list li { flex-direction: column; gap: 2px; } }
+
+      /* Schools */
+      .school-band {
+        background: var(--bg-raised); border: 1px solid var(--line); border-radius: 18px;
+        padding: 40px; display: grid; grid-template-columns: auto 1fr auto; gap: 30px; align-items: center;
+      }
+      .school-seal {
+        width: 92px; height: 92px; border-radius: 50%; flex: none;
+        border: 2px solid var(--teal-700); color: var(--teal-700);
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        font-family: var(--font-display); text-align: center; line-height: 1.15;
+      }
+      @media (prefers-color-scheme: dark) { .school-seal { border-color: var(--teal-300); color: var(--teal-300); } }
+      .school-seal .big { font-size: 1.25rem; letter-spacing: 0.06em; }
+      .school-seal .small { font-size: 0.58rem; letter-spacing: 0.14em; text-transform: uppercase; margin-top: 3px; padding: 0 10px; }
+      .school-band h2 { font-family: var(--font-display); font-weight: 400; font-size: 1.65rem; margin: 0 0 8px; }
+      .school-band p { margin: 0; color: var(--ink-soft); max-width: 56ch; }
+      @media (max-width: 820px) { .school-band { grid-template-columns: 1fr; padding: 30px; } }
+
+      /* Contact */
+      .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+      .contact-rows { display: grid; gap: 0; }
+      .contact-row { display: grid; grid-template-columns: 130px 1fr; gap: 16px; padding: 16px 0; border-top: 1px solid var(--line); align-items: baseline; }
+      .contact-row:first-child { border-top: none; padding-top: 4px; }
+      .contact-row .label { font-size: 0.82rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--teal-600); }
+      @media (prefers-color-scheme: dark) { .contact-row .label { color: var(--teal-300); } }
+      .placeholder {
+        font-style: italic; color: var(--ink-soft);
+        background: var(--placeholder-bg); border-radius: 6px; padding: 2px 8px;
+      }
+      .contact-note { color: var(--ink-soft); margin: 0 0 16px; }
+      @media (max-width: 760px) { .contact-grid { grid-template-columns: 1fr; gap: 26px; } .contact-row { grid-template-columns: 1fr; gap: 4px; } }
+
+      footer.site {
+        background: var(--teal-950); color: var(--on-teal-soft);
+        padding: 44px 0 38px; margin-top: 0;
+      }
+      footer .foot-flex { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; align-items: baseline; }
+      footer .foot-name { color: #fff; font-family: var(--font-display); font-size: 1.15rem; letter-spacing: 0.05em; }
+      footer .foot-zh { font-family: var(--font-zh); color: var(--gold-soft); letter-spacing: 0.25em; margin-left: 12px; }
+      footer p { margin: 8px 0 0; font-size: 0.92rem; }
+      .draft-tag {
+        font-size: 0.78rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+        border: 1px solid rgba(227, 201, 138, 0.5); color: var(--gold-soft);
+        border-radius: 999px; padding: 5px 12px;
+      }
+
+      .reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.6s ease, transform 0.6s ease; }
+      .reveal.in { opacity: 1; transform: none; }
+      @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
+    </style>
+  </head>
+  <body>
+    <header class="site">
+      <div class="wrap nav">
+        <a class="brand" href="#top" aria-label="ENCCS — Edmonton North China Cultural Society">
+          <span class="abbr">ENCCS</span>
+          <span class="zh">黄河联谊会</span>
+        </a>
+        <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#about">About</a></li>
+          <li><a href="#what-we-do">What We Do</a></li>
+          <li><a href="#many-voices">Many Voices, One Stage</a></li>
+          <li><a href="#schools">For Schools</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- Hero -->
+      <div class="hero">
+        <div class="wrap hero-inner">
+          <span class="founded">Edmonton · Est. November 2022</span>
+          <h1>Edmonton North China Cultural Society</h1>
+          <p class="zh-name" lang="zh">黄河联谊会</p>
+          <p class="zh-sub" lang="zh">以乐会友 · 以艺连心</p>
+          <p class="lede">A <strong>volunteer-run non-profit</strong> sharing Chinese culture with our city through <strong>free community performances</strong>, hands-on cultural workshops, and performances designed for everyone to enjoy.</p>
+          <div class="hero-cta">
+            <a class="btn btn-gold" href="#many-voices">Our 2027 Project</a>
+            <a class="btn btn-ghost" href="#contact">Get in Touch</a>
+          </div>
+          <ul class="hero-facts">
+            <li><span class="dot"></span>Run entirely by volunteers</li>
+            <li><span class="dot"></span>Community performances are free</li>
+            <li><span class="dot"></span>Edmonton Public Schools registered vendor</li>
+          </ul>
+        </div>
+        <div class="hero-art">
+          <figure>
+            <img src="images/image_1.webp" alt="Ink-and-watercolour illustration of traditional Chinese dancers with flowing sleeves performing on a stage beside a river, beneath willow branches" width="1920" height="1280" />
+          </figure>
+        </div>
+        <svg class="river-divider" viewBox="0 0 1440 54" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0,28 C180,50 340,6 560,18 C780,30 900,52 1120,40 C1260,32 1360,16 1440,24 L1440,54 L0,54 Z" />
+        </svg>
+      </div>
+
+      <!-- About -->
+      <section class="block" id="about">
+        <div class="wrap">
+          <div class="about-grid reveal">
+            <div>
+              <svg class="river-rule" viewBox="0 0 120 10" aria-hidden="true"><path d="M0,5 C20,0 40,10 60,5 C80,0 100,10 120,5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+              <div class="sec-head" style="margin-bottom:22px">
+                <h2>Many neighbours, one river of culture</h2>
+              </div>
+              <p>The Edmonton North China Cultural Society — <strong>ENCCS</strong>, or <span lang="zh">黄河联谊会</span> (the Yellow River Friendship Society) — was founded in <strong>November 2022</strong> by Edmontonians who wanted to share the music, dance, and stories of Chinese culture with the wider community.</p>
+              <p>Our members include experienced <strong>singers, players of Chinese folk instruments, dancers, conductors, and directors</strong> — and many of us also work as special needs support workers. Everything we do is volunteer-led and offered to the community free of charge: we perform because we love this culture, and we teach because culture grows when it is shared.</p>
+              <dl class="fact-list">
+                <div><dt>Founded</dt><dd>November 2022</dd></div>
+                <div><dt>Based in</dt><dd>Edmonton, Alberta</dd></div>
+                <div><dt>Run by</dt><dd>Volunteers</dd></div>
+                <div><dt>Community shows</dt><dd>Always free</dd></div>
+              </dl>
+            </div>
+            <figure style="margin:0">
+              <img src="images/image_2.webp" alt="Ink-and-watercolour illustration of four musicians playing erhu, guzheng, pipa, and bamboo flute before ink-wash mountains and a river" width="1920" height="1280" loading="lazy" />
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- What we do -->
+      <section class="block tight" id="what-we-do">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <svg class="river-rule" viewBox="0 0 120 10" aria-hidden="true"><path d="M0,5 C20,0 40,10 60,5 C80,0 100,10 120,5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+            <h2>What we do</h2>
+            <p>Four strands of work, one goal: making Chinese culture something Edmonton can hear, try, and take part in — not just watch.</p>
+          </div>
+          <div class="do-list">
+            <article class="do-item reveal">
+              <span class="num">01</span>
+              <h3>Community Performances<span class="zh-inline" lang="zh">公益演出</span></h3>
+              <p>Free public performances of Chinese song, folk-instrument music, and dance at community events across Edmonton — the heart of what the society was founded to do.</p>
+            </article>
+            <article class="do-item reveal">
+              <span class="num">02</span>
+              <h3>Cultural Workshops<span class="zh-inline" lang="zh">文化工作坊</span></h3>
+              <p>Education comes first: each workshop opens with the cultural background — the history, the instruments and how they are made, the words behind the craft — then turns hands-on. Participants try real instruments, learn a folk-song chorus, a simple rhythm, or a few dance steps, and finish with open questions and answers.</p>
+            </article>
+            <article class="do-item reveal">
+              <span class="num">03</span>
+              <h3>Relaxed Performances<span class="zh-inline" lang="zh">轻松专场</span></h3>
+              <p>Inclusive performances in a calmer, sensory-friendly setting — gentler sound and pacing, room to move, and space to respond in your own way — so special needs audiences and their families can enjoy live performance comfortably.</p>
+            </article>
+            <article class="do-item reveal">
+              <span class="num">04</span>
+              <h3>Special Needs Music Program<span class="zh-inline" lang="zh">特殊需要音乐小组</span></h3>
+              <p>Our own ongoing program supporting a local special needs music group, led by members with rich experience both on stage and in special needs support — music-making where every participant belongs.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Many Voices, One Stage -->
+      <section class="block voices" id="many-voices">
+        <div class="wrap">
+          <div class="voices-grid reveal">
+            <figure style="margin:0">
+              <img src="images/image_3.webp" alt="Ink-and-watercolour illustration of families gathered under glowing paper lanterns on a riverbank at dusk" width="1920" height="1280" loading="lazy" />
+            </figure>
+            <div>
+              <span class="year-chip">COMING IN 2027</span>
+              <div class="sec-head" style="margin-bottom:18px">
+                <h2>Many Voices, One Stage</h2>
+                <p>Our next chapter is a shared one.</p>
+              </div>
+              <p>In 2027, ENCCS will bring Edmonton's cultures together in <strong>Many Voices, One Stage</strong> — an intercultural project created with <strong>Filipino, Latin American, and Indigenous</strong> artists and communities.</p>
+              <p>Each partner community leads in its own way: sharing its music, dance, language, and stories through cultural workshops, joining a relaxed performance where every audience is welcome, and standing together in one shared finale. Different rivers, one stage.</p>
+              <ul class="partner-list">
+                <li><span class="who">Filipino community</span><span class="what">Workshop, relaxed performance, and the shared finale</span></li>
+                <li><span class="who">Latin American community</span><span class="what">Cultural sharing, dance, and the shared finale</span></li>
+                <li><span class="who">Indigenous partners</span><span class="what">A workshop of their own choosing, the relaxed performance, and the shared finale</span></li>
+                <li><span class="who">ENCCS</span><span class="what">Host and organizer — Chinese music, dance, and workshops throughout</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- For schools -->
+      <section class="block" id="schools">
+        <div class="wrap">
+          <div class="school-band reveal">
+            <div class="school-seal" aria-hidden="true">
+              <span class="big">EPSB</span>
+              <span class="small">Registered Vendor</span>
+            </div>
+            <div>
+              <h2>For Edmonton Public Schools</h2>
+              <p>ENCCS is a <strong>registered vendor with Edmonton Public Schools</strong>. Schools can book our cultural workshops and performances for their students through the Division's vendor process — bringing Chinese music, dance, and hands-on cultural learning into the classroom and the school gym.</p>
+            </div>
+            <a class="btn btn-gold" href="#contact" style="background:var(--teal-700);color:#fff">Book through your school</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section class="block tight" id="contact">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <svg class="river-rule" viewBox="0 0 120 10" aria-hidden="true"><path d="M0,5 C20,0 40,10 60,5 C80,0 100,10 120,5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+            <h2>Contact us</h2>
+            <p>Questions about a performance, a workshop, a school booking, or joining us as a volunteer? We would love to hear from you.</p>
+          </div>
+          <div class="contact-grid reveal">
+            <div class="contact-rows">
+              <div class="contact-row">
+                <span class="label">Email</span>
+                <span><span class="placeholder">[ email address — to be added ]</span></span>
+              </div>
+              <div class="contact-row">
+                <span class="label">Phone</span>
+                <span><span class="placeholder">[ phone number — to be added ]</span></span>
+              </div>
+              <div class="contact-row">
+                <span class="label">Location</span>
+                <span>Edmonton, Alberta, Canada</span>
+              </div>
+              <div class="contact-row">
+                <span class="label">School bookings</span>
+                <span>Through Edmonton Public Schools — ENCCS is a registered vendor</span>
+              </div>
+            </div>
+            <div>
+              <p class="contact-note">For <strong>Many Voices, One Stage</strong> (2027) partnership enquiries, for performance invitations, or to volunteer with the society, please reach out by email once our contact address is published here.</p>
+              <p class="contact-note" lang="zh">黄河联谊会欢迎演出邀请、工作坊合作与志愿者加入，联系方式即将公布。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site">
+      <div class="wrap">
+        <div class="foot-flex">
+          <div>
+            <span class="foot-name">Edmonton North China Cultural Society</span>
+            <span class="foot-zh" lang="zh">黄河联谊会</span>
+            <p>A volunteer-run non-profit society in Edmonton, Alberta · Founded November 2022</p>
+          </div>
+          <span class="draft-tag">Website draft</span>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        var toggle = document.getElementById('navToggle');
+        var links = document.getElementById('navLinks');
+        toggle.addEventListener('click', function () {
+          var open = links.classList.toggle('open');
+          toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+        links.addEventListener('click', function (e) {
+          if (e.target.tagName === 'A') {
+            links.classList.remove('open');
+            toggle.setAttribute('aria-expanded', 'false');
+          }
+        });
+
+        if ('IntersectionObserver' in window) {
+          var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (en) {
+              if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+            });
+          }, { threshold: 0.12 });
+          document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+        } else {
+          document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
+        }
+      })();
+    </script>
+  </body>
+</html>
+
